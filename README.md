@@ -18,4 +18,7 @@ A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lit
 - [ ] Spinning cube
 
 ## Colour Bars
-<img width="2445" height="992" alt="image" src="https://github.com/user-attachments/assets/2a01d9a3-691d-4195-8714-97bdecf3009b" />
+<img width="5712" height="4284" alt="IMG_0870" src="https://github.com/user-attachments/assets/b01671fc-6666-4555-bb69-510856519bba" />
+
+
+

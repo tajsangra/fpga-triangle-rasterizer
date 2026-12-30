@@ -1,4 +1,4 @@
-
+<img width="2445" height="992" alt="image" src="https://github.com/user-attachments/assets/26067bc0-8701-4da7-9b8a-bf636a29a919" />
 # FPGA Triangle Rasterizer
 
 A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lite (Intel MAX 10) FPGA. The goal is to render a flicker-free, spinning 3D cube over VGA.
@@ -16,3 +16,6 @@ A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lit
 - [ ] Double buffering
 - [ ] Triangle rasterizer
 - [ ] Spinning cube
+
+## Colour Bars
+<img width="2445" height="992" alt="image" src="https://github.com/user-attachments/assets/2a01d9a3-691d-4195-8714-97bdecf3009b" />

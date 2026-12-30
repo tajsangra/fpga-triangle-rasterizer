@@ -1,2 +1,18 @@
-# fpga-triangle-rasterizer
-A small GPU in SystemVerilog for the DE10-Lite FPGA: hardware triangle rasterizer, double-buffered frame buffer and VGA output.
+
+# FPGA Triangle Rasterizer
+
+A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lite (Intel MAX 10) FPGA. The goal is to render a flicker-free, spinning 3D cube over VGA.
+## Design
+- 640×480 VGA output at 60 Hz
+- 160×120, 8-bit colour frame buffer, double-buffered in on-chip RAM
+- Triangle rasterizer using edge functions, testing one pixel per clock
+- State machine that clears the screen, skips back faces, draws the triangles and swaps buffers
+- Cube rotation frames precomputed in C and stored in ROM
+
+## Status
+- [x] VGA timing, verified with a self-checking testbench
+- [x] Colour bars running on the board
+- [ ] Frame buffer
+- [ ] Double buffering
+- [ ] Triangle rasterizer
+- [ ] Spinning cube

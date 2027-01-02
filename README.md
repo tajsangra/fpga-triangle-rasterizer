@@ -22,4 +22,9 @@ A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lit
 ## Triangle
 <img width="5712" height="4284" alt="unnamed (2)" src="https://github.com/user-attachments/assets/2c0e49da-abaa-4321-96df-a73323ac1378" />
 
+## Finished Product
+https://github.com/user-attachments/assets/2662c3bf-4e6c-4772-9b0a-0aed976c8c9c
+
+
+
 

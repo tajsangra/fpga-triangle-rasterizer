@@ -1,14 +1,19 @@
 module top(input logic MAX10_CLK1_50, KEY, output logic hsync_out, vsync_out, output logic [3:0] red, green, blue);
 
 logic clk_pix, locked;
-logic hsync_1, vsync_1, framestart_1, active_1, hsync_2, vsync_2, active_2;
+logic hsync_1, vsync_1, framestart, active_1, hsync_2, vsync_2, active_2;
 logic [9:0] x_1, y_1;
-logic [14:0] readout, write_in;
+logic [14:0] readout, write_in, clear, write_in_good;
 logic [8:0] colour_out, colour_in;
-logic memwriter;
+logic memwriter, memwriter_2, memwrite_good;
 logic done;
-
-logic signed[9:0]  vx_4, vy_4, vx_5, vy_5, vx_6, vy_6;
+logic toggle;
+logic [8:0] colour_2, colour_3, colour_fsm;
+logic [15:0] corner;
+logic [8:0] rom_adress;
+logic start;
+logic signed [9:0] vx_4, vy_4, vx_5, vy_5, vx_6, vy_6;
+assign memwrite_good = memwriter | memwriter_2;
 
 
 assign readout = (y_1/4) * 160 + (x_1 / 4);
@@ -25,7 +30,7 @@ vga_timin timin_inst(
 .locked (locked),
 .hsync (hsync_1),
 .vsync (vsync_1),
-.framestart (framestart_1),
+.framestart (framestart),
 .active (active_1),
 .x (x_1),
 .y (y_1)
@@ -34,25 +39,66 @@ vga_timin timin_inst(
 rasterizer rasterizer_inst(.vx_1 (vx_4), .vy_1 (vy_4),
 .vx_2 (vx_5), .vy_2 (vy_5),
 .vx_3 (vx_6), .vy_3 (vy_6),
-.colour_in (9'b110101110), .clk(clk_pix),
-.start (framestart_1), .output_adress(write_in),
+.colour_in (colour_fsm), .clk(clk_pix),
+.start (start), .output_adress(write_in),
 .colour_out (colour_in), .memwrite (memwriter), .done(done)
 );
 
+state_machine state_machine_inst(
+.adressin (corner),
+.clk (clk_pix),
+.done (done),
+.framestart (framestart),
+.clear (clear),
+.colour_out (colour_fsm),
+.memwrite (memwriter_2),
+.vx_1 (vx_4),
+.vy_1 (vy_4),
+.vx_2 (vx_5),
+.vy_2 (vy_5),
+.vx_3 (vx_6),
+.vy_3 (vy_6),
+.start (start),
+.toggle (toggle),
+.adressout (rom_adress)
+);
 
-
-
-
+corner_rom corner_rom_inst(
+.adress (rom_adress),
+.clk (clk_pix),
+.corner (corner)
+);
 
 
 framebuffer buffer_inst(.clk (clk_pix),
-.memwrite (memwriter),
+.memwrite (memwrite_good),
 .colour_write(colour_in),
-.adress_write(write_in),
+.adress_write(write_in_good),
 .adress_read(readout),
-.colour_read(colour_out)
+.colour_read(colour_2),
+.toggle (toggle)
+);
+framebuffer buffer_inst_2(.clk (clk_pix),
+.memwrite (memwrite_good),
+.colour_write(colour_in),
+.adress_write(write_in_good),
+.adress_read(readout),
+.colour_read(colour_3),
+.toggle (~toggle)
 );
 
+always_comb begin
+if(toggle) begin
+colour_out = colour_3;
+end else begin
+colour_out = colour_2;
+end
+if(memwriter_2) begin 
+write_in_good = clear;
+end else begin
+write_in_good = write_in;
+end
+end
 
 always_ff @(posedge clk_pix) begin
 
@@ -61,12 +107,6 @@ vsync_2 <= vsync_1;
 hsync_out <= hsync_2;
 vsync_out <= vsync_2;
 active_2 <= active_1;
-vx_4 = 80;
-vy_4 = 10;
-vx_5 = 140;
-vy_5 = 100;
-vx_6 = 20;
-vy_6 = 100;
 
 
 if(~active_2) begin

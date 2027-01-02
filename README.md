@@ -12,9 +12,9 @@ A hardware triangle rasterizer built from scratch in SystemVerilog on a DE10-Lit
 - [x] VGA timing, verified with a self-checking testbench
 - [x] Colour bars running on the board
 - [X] Frame buffer
-- [ ] Double buffering
+- [X] Double buffering
 - [X] Triangle rasterizer
-- [ ] Spinning cube
+- [X] Spinning cube
 
 ## Colour Bars
 <img width="5712" height="4284" alt="IMG_0870" src="https://github.com/user-attachments/assets/b01671fc-6666-4555-bb69-510856519bba" />
